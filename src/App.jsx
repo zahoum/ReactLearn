@@ -16,40 +16,38 @@ const App = () => {
       );
       setData(response.data);
     } catch (error) {
-      console.error("Error :", error);
+      console.error(error);
     }
   };
 
   return (
-    <div className={`app-container ${theme}`}>
-      <div className="card">
-        <header>
-          <h1>🌐 API Fetcher</h1>
-          <button className="theme-btn" onClick={toggleTheme}>
-            {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
-          </button>
-        </header>
-
-        <main>
-          <div className="search-box">
-            <input
-              type="number"
-              placeholder="Enter Todo ID (1-200)"
-              onChange={(e) => setInputValue(e.target.value)}
-            />
-            <button className="fetch-btn" onClick={fetchData}>
-              Fetch
-            </button>
-          </div>
-
-          {data && (
-            <div className="result">
-              <h3>Result</h3>
-              <pre>{JSON.stringify(data, null, 2)}</pre>
-            </div>
-          )}
-        </main>
+    <div className={`container ${theme}`}>
+      
+      {/* Dark Light Switch */}
+      <div className="theme-switch">
+        <label className="switch">
+          <input type="checkbox" onChange={toggleTheme} />
+          <span className="slider"></span>
+        </label>
       </div>
+
+      <h1>API Fetcher</h1>
+
+      <div className="search">
+        <input
+          type="number"
+          placeholder="Enter Todo ID"
+          onChange={(e) => setInputValue(e.target.value)}
+        />
+
+        <button onClick={fetchData}>Search</button>
+      </div>
+
+      {data && (
+        <div className="result">
+          <pre>{JSON.stringify(data, null, 2)}</pre>
+        </div>
+      )}
     </div>
   );
 };
